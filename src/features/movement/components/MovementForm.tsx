@@ -8,6 +8,7 @@ import { Box, Stack, Typography } from "@mui/material";
 import { Select } from "../../../components/Select/Select";
 import { TextField } from "../../../components/TextField/TextField";
 import { Button } from "../../../components/Button/Button";
+import { useCategories } from "../../category/hooks/useCategories";
 
 
 interface MovementFormProps {
@@ -46,12 +47,18 @@ export const MovementForm = ({ onSuccess, onCancel, mode = 'create' }: MovementF
         label: method.charAt(0).toUpperCase() + method.slice(1)
     }))
 
+    const { categories, loading } = useCategories()
     //TODO- it should come from a service 
-    const categoryOptions = [
-        { value: "1", label: "Comida" },
-        { value: "2", label: "Transporte" },
-        { value: "3", label: "Vivienda" }
-    ]
+    // const categoryOptions = [
+    //     { value: "1", label: "Comida" },
+    //     { value: "2", label: "Transporte" },
+    //     { value: "3", label: "Vivienda" }
+    // ]
+    const categoryOptions = categories.map(category => ({
+        value: category.id,
+        label: category.name
+    }))
+
     return (
         <Box component="form" onSubmit={handleSubmit(onSubmit)} sx={{ p: 2 }}>
             <Stack spacing={2}>
@@ -81,6 +88,7 @@ export const MovementForm = ({ onSuccess, onCancel, mode = 'create' }: MovementF
                 <Select
                     label="Categoría"
                     options={categoryOptions}
+                    disabled={loading || categories.length === 0}
                     {...register("categoryId")}
                     error={!!errors.categoryId}
                     helperText={errors.categoryId?.message}
