@@ -8,9 +8,10 @@ import { ExpensesByCategorySection } from "./ExpensesByCategorySection"
 import { lazy, Suspense, useState } from "react"
 import { Button } from "../../../components/Button/Button"
 import { Modal } from "../../../components/Modal/Modal"
+// import { CategoriesSection } from "./CategoriesSection"
 
 const MovementFormLazy = lazy(() => import("../../movement/components/MovementForm").then(module => ({ default: module.MovementForm })))
-
+const CategoriesSectionLazy = lazy(() => import("./CategoriesSection").then(module => ({ default: module.CategoriesSection })))
 
 export const Dashboard = () => {
     const [isModalOpen, setIsModalOpen] = useState(false)
@@ -83,6 +84,7 @@ export const Dashboard = () => {
             <CardsSection />
             <PendingPaymentSection />
             <ExpensesByCategorySection />
+            <CategoriesSectionLazy />
             <Modal
                 open={isModalOpen}
                 onClose={handleModalClose}
