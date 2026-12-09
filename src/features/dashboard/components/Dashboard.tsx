@@ -1,15 +1,13 @@
 import { Grid, Typography, Container, Stack } from "@mui/material"
 import { StatisticCard } from "../../../components/StatisticCard/StatisticCard"
 import { useMovement } from "../../movement/hooks/useMovements"
-
-import { CardsSection } from "./CardsSection"
 import { PendingPaymentSection } from "./PendingPaymentSection"
 import { ExpensesByCategorySection } from "./ExpensesByCategorySection"
 import { lazy, Suspense, useState } from "react"
 import { Button } from "../../../components/Button/Button"
 import { Modal } from "../../../components/Modal/Modal"
-// import { CategoriesSection } from "./CategoriesSection"
 
+const CardsSectionLazy = lazy(() => import("./CardsSection").then(module => ({ default: module.CardsSection })))
 const MovementFormLazy = lazy(() => import("../../movement/components/MovementForm").then(module => ({ default: module.MovementForm })))
 const CategoriesSectionLazy = lazy(() => import("./CategoriesSection").then(module => ({ default: module.CategoriesSection })))
 
@@ -81,7 +79,7 @@ export const Dashboard = () => {
                     />
                 </Grid>
             </Grid>
-            <CardsSection />
+            <CardsSectionLazy />
             <PendingPaymentSection />
             <ExpensesByCategorySection />
             <CategoriesSectionLazy />
